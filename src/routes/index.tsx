@@ -32,7 +32,10 @@ export const Route = createFileRoute("/")({
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
       { name: "twitter:image", content: ogImage },
+      { property: "og:url", content: "https://joabe-braganca-dev.lovable.app/" },
+      { name: "robots", content: "index, follow" },
     ],
+    links: [{ rel: "canonical", href: "https://joabe-braganca-dev.lovable.app/" }],
     scripts: [
       {
         type: "application/ld+json",
