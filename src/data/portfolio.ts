@@ -1,4 +1,5 @@
 import type { LucideIcon } from "lucide-react";
+import yasminPreview from "@/assets/yasmin-preview.png.asset.json";
 import {
   Bot,
   Code2,
@@ -162,8 +163,7 @@ export const PROJECTS: Project[] = [
       "Navegação fluida entre as seções",
       "Boas práticas de desenvolvimento web",
     ],
-    image:
-      "https://images.unsplash.com/photo-1517180102446-f3ece451e9d8?w=1200&h=760&fit=crop",
+    image: yasminPreview.url,
     demo: "https://yasmin-braganca.lovable.app",
   },
   {
