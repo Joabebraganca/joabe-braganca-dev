@@ -1,5 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import yasminPreview from "@/assets/yasmin-preview.png.asset.json";
+import motaFariasPreview from "@/assets/mota-farias-preview.png.asset.json";
 import {
   Bot,
   Code2,
@@ -178,8 +179,7 @@ export const PROJECTS: Project[] = [
       "Navegação intuitiva e responsiva",
       "Contato direto por WhatsApp",
     ],
-    image:
-      "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1200&h=760&fit=crop",
+    image: motaFariasPreview.url,
     demo: "https://teste-joabe.lovable.app",
   },
 ];
