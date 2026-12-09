@@ -9,7 +9,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { SOCIAL } from "@/data/portfolio";
-import { Reveal, Section, SectionHeader } from "./primitives";
+import { Reveal, Section } from "./primitives";
 
 const CHANNELS = [
   {
@@ -69,15 +69,37 @@ export function Contact() {
 
   return (
     <Section id="contato">
-      <SectionHeader
-        eyebrow="08 — Contato"
-        title={
-          <>
-            Vamos construir algo <span className="text-gradient">sólido</span>.
-          </>
-        }
-        description="Envie sua mensagem pelo formulário ou fale diretamente por um dos canais abaixo."
-      />
+      {/* The trajectory's blue line runs through this final scene and ends at the headline */}
+      <div className="relative pl-6 md:pl-8">
+        <span
+          aria-hidden
+          className="absolute left-0 -top-20 bottom-3 w-px md:left-2 md:-top-28"
+          style={{
+            background:
+              "linear-gradient(180deg, transparent, color-mix(in oklab, var(--brand) 80%, transparent))",
+          }}
+        />
+        <span
+          aria-hidden
+          className="absolute bottom-2 -left-[3px] h-[7px] w-[7px] rounded-full md:left-[5px]"
+          style={{ background: "var(--brand)", boxShadow: "0 0 14px var(--brand)" }}
+        />
+        <span className="label-mono">Cena final · Contato</span>
+        <h2 className="mt-4 max-w-3xl text-3xl leading-[1.1] md:text-5xl">
+          Vamos conversar sobre o próximo projeto?
+        </h2>
+      </div>
+      <nav aria-label="Contato direto" className="mt-8 flex flex-wrap gap-3">
+        <a href={SOCIAL.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border bg-secondary/60 px-4 text-sm hover:border-[color-mix(in_oklab,var(--brand)_60%,transparent)]">
+          <Linkedin className="h-4 w-4" /> LinkedIn
+        </a>
+        <a href={SOCIAL.github} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border bg-secondary/60 px-4 text-sm hover:border-[color-mix(in_oklab,var(--brand)_60%,transparent)]">
+          <Github className="h-4 w-4" /> GitHub
+        </a>
+        <a href={`mailto:${SOCIAL.email}`} className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border bg-secondary/60 px-4 text-sm hover:border-[color-mix(in_oklab,var(--brand)_60%,transparent)]">
+          <Mail className="h-4 w-4" /> {SOCIAL.email}
+        </a>
+      </nav>
 
       <div className="mt-12 grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
         <Reveal>

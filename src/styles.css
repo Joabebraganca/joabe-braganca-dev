@@ -33,37 +33,40 @@
   --color-brand: var(--brand);
   --color-violet: var(--violet);
   --color-cyan: var(--cyan);
+  --color-magenta: var(--magenta);
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Sora", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
-  --radius: 14px;
-  --background: oklch(0.16 0.021 264);
-  --foreground: oklch(0.97 0.005 260);
-  --surface: oklch(0.2 0.024 264);
-  --elevated: oklch(0.235 0.028 265);
-  --card: oklch(0.2 0.024 264);
-  --card-foreground: oklch(0.97 0.005 260);
-  --popover: oklch(0.2 0.024 264);
-  --popover-foreground: oklch(0.97 0.005 260);
-  --primary: oklch(0.62 0.19 262);
+  --radius: 6px;
+  --background: oklch(0.12 0.018 255);
+  --foreground: oklch(0.98 0.004 250);
+  --surface: oklch(0.16 0.02 255);
+  --elevated: oklch(0.2 0.024 255);
+  --card: oklch(0.16 0.02 255);
+  --card-foreground: oklch(0.98 0.004 250);
+  --popover: oklch(0.16 0.02 255);
+  --popover-foreground: oklch(0.98 0.004 250);
+  --primary: oklch(0.66 0.19 248);
   --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.24 0.026 265);
-  --secondary-foreground: oklch(0.93 0.008 260);
-  --muted: oklch(0.24 0.026 265);
-  --muted-foreground: oklch(0.7 0.02 262);
-  --accent: oklch(0.28 0.04 268);
-  --accent-foreground: oklch(0.97 0.005 260);
+  --secondary: oklch(0.2 0.02 255);
+  --secondary-foreground: oklch(0.94 0.006 250);
+  --muted: oklch(0.2 0.02 255);
+  --muted-foreground: oklch(0.72 0.018 250);
+  --accent: oklch(0.24 0.035 255);
+  --accent-foreground: oklch(0.98 0.004 250);
   --destructive: oklch(0.63 0.2 25);
   --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.99 0 0 / 10%);
+  --border: oklch(0.99 0 0 / 9%);
   --input: oklch(0.99 0 0 / 14%);
-  --ring: oklch(0.62 0.19 262);
-  --brand: oklch(0.62 0.19 262);
-  --violet: oklch(0.62 0.21 300);
-  --cyan: oklch(0.78 0.14 200);
+  --ring: oklch(0.66 0.19 248);
+  --brand: oklch(0.66 0.19 248);
+  --violet: oklch(0.52 0.16 258);
+  --cyan: oklch(0.8 0.12 230);
+  --magenta: oklch(0.64 0.24 350);
+  --concrete: oklch(0.22 0.008 250);
 }
 
 html,
@@ -109,9 +112,9 @@ html {
 @utility text-gradient {
   background-image: linear-gradient(
     100deg,
-    oklch(0.97 0.005 260),
-    oklch(0.8 0.13 265) 45%,
-    oklch(0.83 0.12 205)
+    oklch(0.99 0 0),
+    oklch(0.95 0.02 245) 55%,
+    oklch(0.78 0.14 245)
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -207,4 +210,78 @@ html {
     color-mix(in oklab, var(--violet) 45%, transparent),
     transparent
   );
+}
+
+/* Brasília 2099 — night city backdrop: concrete slabs, blue light, wet asphalt */
+@utility bg-city {
+  background:
+    radial-gradient(60% 40% at 20% 0%, color-mix(in oklab, var(--brand) 30%, transparent), transparent 70%),
+    radial-gradient(25% 20% at 88% 18%, color-mix(in oklab, var(--magenta) 14%, transparent), transparent 70%),
+    linear-gradient(180deg, transparent 55%, color-mix(in oklab, var(--brand) 10%, transparent) 78%, transparent 100%),
+    repeating-linear-gradient(90deg, transparent 0 140px, oklch(0.99 0 0 / 0.025) 140px 141px),
+    linear-gradient(180deg, var(--background), var(--concrete) 70%, var(--background));
+}
+
+/* Fine rain — only animated on larger screens with motion allowed */
+@utility rain {
+  background-image: repeating-linear-gradient(
+    100deg,
+    transparent 0 22px,
+    oklch(0.9 0.03 245 / 0.07) 22px 23px
+  );
+  background-size: 220px 220px;
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    animation: rain-fall 1.4s linear infinite;
+  }
+}
+
+@keyframes rain-fall {
+  to {
+    background-position: -40px 220px;
+  }
+}
+
+/* Single light sweep across the portrait on entry (< 1s) */
+@utility light-sweep {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 15;
+    pointer-events: none;
+    background: linear-gradient(
+      100deg,
+      transparent 35%,
+      color-mix(in oklab, var(--cyan) 45%, transparent) 50%,
+      transparent 65%
+    );
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    &::after {
+      animation: sweep 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.1s 1 both;
+    }
+  }
+}
+
+@keyframes sweep {
+  0% { transform: translateX(-120%); opacity: 1; }
+  100% { transform: translateX(120%); opacity: 0; }
+}
+
+/* CSS-only reveal: visible by default, scroll-driven where supported */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
 }

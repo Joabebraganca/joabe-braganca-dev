@@ -149,6 +149,10 @@ export type Project = {
   demo?: string;
   repo?: string;
   status?: "privado" | "desenvolvimento";
+  /** One sentence: the problem the project solved. */
+  problem: string;
+  /** One sentence: what Joabe built. */
+  built: string;
 };
 
 export const PROJECTS: Project[] = [
@@ -164,6 +168,10 @@ export const PROJECTS: Project[] = [
       "Navegação fluida entre as seções",
       "Boas práticas de desenvolvimento web",
     ],
+    problem:
+      "A profissional precisava de uma presença on-line para apresentar seus serviços com clareza.",
+    built:
+      "Desenvolvi um website institucional moderno e responsivo, com navegação fluida entre as seções.",
     image: yasminPreview.url,
     demo: "https://yasmin-braganca.lovable.app",
   },
@@ -179,6 +187,10 @@ export const PROJECTS: Project[] = [
       "Navegação intuitiva e responsiva",
       "Contato direto por WhatsApp",
     ],
+    problem:
+      "O escritório precisava transmitir credibilidade e facilitar o contato de novos clientes.",
+    built:
+      "Desenvolvi um website com identidade visual sóbria, apresentação das áreas de atuação e contato direto por WhatsApp.",
     image: motaFariasPreview.url,
     demo: "https://teste-joabe.lovable.app",
   },
@@ -214,10 +226,19 @@ export type TimelineEntry = {
 export const TIMELINE: TimelineEntry[] = [
   {
     kind: "experiencia",
-    period: "Jul/2026 — Atual",
+    period: "Out/2026 — Atual",
+    title: "Analista de Sistemas Júnior",
+    org: "Grupo Voetur",
+    highlight: true,
+    items: [
+      "Investigo inconsistências no Benner, valido dados com SQL e realizo testes funcionais e de integrações via API. Analiso arquivos JSON e XML, documento evidências e acompanho chamados técnicos.",
+    ],
+  },
+  {
+    kind: "experiencia",
+    period: "Jul/2026 — Out/2026",
     title: "Suporte Técnico PJ",
     org: "4P Capital Investment Holding",
-    highlight: true,
     items: [
       "Suporte técnico N1, N2 e N3 aos colaboradores das empresas do grupo",
       "Administração da infraestrutura de TI",
@@ -291,25 +312,4 @@ export const TIMELINE: TimelineEntry[] = [
     title: "Análise e Desenvolvimento de Sistemas",
     org: "Graduação",
   },
-];
-
-/* -------------------------------- Estatísticas ------------------------------ */
-
-const TECHNOLOGIES = new Set(
-  SPECIALTIES.flatMap((s) => s.tech).concat(PROJECTS.flatMap((p) => p.tech)),
-);
-const TOOLS = new Set(
-  COMPETENCIES.find((c) => c.group === "Ferramentas")?.items ?? [],
-);
-
-export const STATS = [
-  {
-    label: "Experiências profissionais",
-    value: TIMELINE.filter((t) => t.kind === "experiencia").length,
-    suffix: "",
-  },
-  { label: "Projetos publicados", value: PROJECTS.length, suffix: "" },
-  { label: "Certificações", value: CERTIFICATIONS.length, suffix: "" },
-  { label: "Tecnologias", value: TECHNOLOGIES.size, suffix: "" },
-  { label: "Ferramentas", value: TOOLS.size, suffix: "" },
 ];
