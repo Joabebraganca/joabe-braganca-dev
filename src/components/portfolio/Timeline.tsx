@@ -16,7 +16,7 @@ export function Timeline() {
   return (
     <Section id="trajetoria">
       <SectionHeader
-        eyebrow="Cena 03 — Trajetória"
+        eyebrow="04 — Trajetória"
         title={
           <>
             Formação, certificações e{" "}

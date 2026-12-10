@@ -3,7 +3,6 @@ import { Nav } from "@/components/portfolio/Nav";
 import { Hero } from "@/components/portfolio/Hero";
 import { About } from "@/components/portfolio/About";
 import { Specialties } from "@/components/portfolio/Specialties";
-import { Projects } from "@/components/portfolio/Projects";
 import { Competencies } from "@/components/portfolio/Competencies";
 
 import { Timeline } from "@/components/portfolio/Timeline";
@@ -72,7 +71,6 @@ function Portfolio() {
         <Hero />
         <About />
         <Specialties />
-        <Projects />
         <Competencies />
 
         <Timeline />

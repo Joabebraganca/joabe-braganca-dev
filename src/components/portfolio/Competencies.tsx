@@ -5,7 +5,7 @@ export function Competencies() {
   return (
     <Section id="competencias">
       <SectionHeader
-        eyebrow="04 — Competências técnicas"
+        eyebrow="03 — Competências técnicas"
         title={
           <>
             Stack e ferramentas do{" "}

@@ -6,7 +6,7 @@ export function Certifications() {
   return (
     <Section id="certificacoes">
       <SectionHeader
-        eyebrow="06 — Certificações"
+        eyebrow="05 — Certificações"
         title={
           <>
             Formação complementar em{" "}

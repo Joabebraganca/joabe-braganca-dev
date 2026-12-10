@@ -1,5 +1,4 @@
 import { ArrowRight, Download, Github, Linkedin, Mail } from "lucide-react";
-import fotoAsset from "@/assets/joabe-foto.png.asset.json";
 import curriculoAsset from "@/assets/curriculo.pdf.asset.json";
 import { SOCIAL } from "@/data/portfolio";
 
@@ -14,8 +13,7 @@ export function Hero() {
       </div>
 
       <div className="mx-auto max-w-7xl px-5 pb-16 pt-12 sm:px-6 md:pb-28 md:pt-24 lg:px-10">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
-          <div className="">
+        <div className="max-w-3xl">
             <span className="label-mono">Cena 01 · Abertura — Brasília, DF</span>
 
             <h1 className="mt-5 text-[2.7rem] font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-[4.6rem]">
@@ -33,10 +31,10 @@ export function Hero() {
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a
-                href="#projetos"
+                href="#trajetoria"
                 className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
               >
-                Ver projetos
+                Ver trajetória
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </a>
               <a
@@ -53,35 +51,6 @@ export function Hero() {
               <IconLink href={SOCIAL.github} label="GitHub"><Github className="h-4 w-4" /></IconLink>
               <IconLink href={`mailto:${SOCIAL.email}`} label="E-mail" external={false}><Mail className="h-4 w-4" /></IconLink>
             </div>
-          </div>
-
-          {/* Portrait: blue side light, discreet magenta reflection, one light sweep on entry */}
-          <figure className="light-sweep relative mx-auto w-full max-w-[19rem] overflow-hidden rounded-md border border-border sm:max-w-sm">
-            <img
-              src={fotoAsset.url}
-              alt="Retrato de Joabe Bragança"
-              width={800}
-              height={1000}
-              fetchPriority="high"
-              className="aspect-[4/5] w-full object-cover"
-            />
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 mix-blend-screen"
-              style={{
-                background:
-                  "linear-gradient(90deg, color-mix(in oklab, var(--brand) 38%, transparent), transparent 45%), linear-gradient(270deg, color-mix(in oklab, var(--magenta) 16%, transparent), transparent 30%)",
-              }}
-            />
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0"
-              style={{
-                background:
-                  "linear-gradient(180deg, transparent 55%, color-mix(in oklab, var(--background) 90%, transparent))",
-              }}
-            />
-          </figure>
         </div>
       </div>
     </section>

@@ -13,7 +13,6 @@ import {
 export const NAV = [
   { href: "#sobre", label: "Sobre" },
   { href: "#especialidades", label: "Especialidades" },
-  { href: "#projetos", label: "Projetos" },
   { href: "#competencias", label: "Competências" },
   { href: "#trajetoria", label: "Trajetória" },
   { href: "#certificacoes", label: "Certificações" },
