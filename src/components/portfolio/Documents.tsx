@@ -1,5 +1,5 @@
 import { ArrowUpRight, Download, FileText, ScrollText } from "lucide-react";
-import curriculoAsset from "@/assets/curriculo.pdf.asset.json";
+import curriculoAsset from "@/assets/curriculo-2026.pdf.asset.json";
 import tabelaAsset from "@/assets/tabela-servicos.pdf.asset.json";
 import { Reveal, Section, SectionHeader } from "./primitives";
 

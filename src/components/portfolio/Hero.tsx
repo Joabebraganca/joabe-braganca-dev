@@ -1,5 +1,5 @@
 import { ArrowRight, Download, Github, Linkedin, Mail } from "lucide-react";
-import curriculoAsset from "@/assets/curriculo.pdf.asset.json";
+import curriculoAsset from "@/assets/curriculo-2026.pdf.asset.json";
 import { SOCIAL } from "@/data/portfolio";
 
 export function Hero() {
